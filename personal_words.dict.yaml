@@ -1,0 +1,31 @@
+# Rime dictionary
+# encoding: utf-8
+#
+# 個人詞庫（自己的詞與權重）
+#
+# 這個檔洋蔥不會提供，更新洋蔥時不會被覆蓋。
+# 由 tools/personal_dict.py 產生的 personal.extended.dict.yaml 匯入，
+# 疊在原本的詞庫上，所以詞會參與整句組字，不只是單獨的候選。
+#
+# 編碼：地球拼音，帶聲調數字（1–5，輕聲是 5），音節之間空一格，
+#   跟 terra_pinyin_onion.dict.yaml 相同。
+#   洋蔥的注音、雙拼方案與 Rime 官方的注音、地球拼音都用這種編碼；
+#   朙月拼音（不帶聲調）與形碼方案不能直接用。
+#
+# 權重：數字越大越前面。洋蔥的詞頻檔裡常用詞大約是幾百到幾千
+#   （例如「危機」1092、「世代」429、「代班」5），
+#   給得比同音詞高，那個詞就會排到前面；同音的其他詞會被壓下去，
+#   所以只加自己常打、又常選錯的詞。
+#
+# 格式：詞<Tab>編碼<Tab>權重
+#   例：
+#   代班	dai4 ban1	500
+#   維基	wei2 ji1	1500
+#
+# 改完要重新部署。
+---
+name: personal_words
+version: "1"
+sort: by_weight
+use_preset_vocabulary: false
+...

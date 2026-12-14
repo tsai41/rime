@@ -1,0 +1,30 @@
+# Rime dictionary
+# encoding: utf-8
+#
+# 由 tools/personal_dict.py 從 bo_mixin.extended.dict.yaml 產生，不要手改。
+# 原本詞庫的匯入清單照抄，最前面加上 personal_words。
+# 原本詞庫更新後重跑：python3 tools/personal_dict.py
+---
+name: personal.extended
+version: "bo_mixin.extended"
+sort: by_weight
+vocabulary: essay-zh-hant-mc-mixin
+import_tables:
+  - personal_words
+  - terra_pinyin_onion
+  - terra_pinyin_onion_add
+  - mixin_bpmf
+  - bo_mixin_la
+  - bo_mixin_jp
+  - bo_mixin_kr_hnc
+  - phrases.cht_en_w
+  - phrases.chtp
+  - phrases.en_o_w
+  - phrases.la_py_w
+  - phrases.en_l_w
+  - phrases.en_u_w
+  - phrases.la_eu_w
+  - phrases.jp_hk
+  - phrases.jp_hkkreduce
+  - phrases.kr
+...
