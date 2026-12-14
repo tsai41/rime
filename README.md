@@ -28,6 +28,20 @@
     - 或查看應用程式內的 `Contents/Info.plist`。
   - 修改後務必點擊 **「佈署」 (Deploy)** 生效。
 
+## 🧩 個人擴充（不怕洋蔥更新覆蓋）
+自己的東西都放在洋蔥不會提供的檔案裡，更新洋蔥時直接覆蓋洋蔥的檔即可。
+
+| 檔案 | 用途 | 誰維護 |
+|---|---|---|
+| `personal_words.dict.yaml` | 自己的詞與權重，參與整句組字（格式與權重說明寫在檔頭） | 自己 |
+| `personal_phrase.txt` | 自訂短語（原本洋蔥的 `bo_mixin_phrase.txt` 會隨更新被覆蓋，改用這份） | 自己 |
+| `personal.extended.dict.yaml` | 外殼：照抄原本詞庫的匯入清單，最前面加上 `personal_words` | `tools/personal_dict.py` 產生，不要手改 |
+| `bo_mixin[1-4].custom.yaml` | 把 `translator/dictionary` 指到 `personal.extended`、`lua_custom_phrase/user_dict` 指到 `personal_phrase` | 自己 |
+
+- **加詞**：編輯 `personal_words.dict.yaml` → 佈署。只加自己常打又常選錯的詞；權重給太高，同音的其他詞會被壓到後面。
+- **更新洋蔥後**：覆蓋洋蔥的檔 → 執行 `python3 tools/personal_dict.py`（洋蔥的匯入清單有變才會改寫外殼）→ 佈署。可以先用 `--check` 看外殼是不是最新的。
+- **適用範圍**：`personal_words` 用帶聲調的地球拼音編碼，洋蔥的注音、雙拼方案與 Rime 官方的注音、地球拼音都用這種編碼，可以共用；朙月拼音（不帶聲調）與形碼方案不行。換方案時用 `--base` 指定那個方案原本的詞庫、`--out` 給外殼另一個名稱，再在那個方案的 custom.yaml 把 `translator/dictionary` 指過去。短語檔的編碼是實際按鍵，只能給同一種鍵盤排列的方案用；不是洋蔥 lua 短語的方案，對應的設定是 `custom_phrase/user_dict`。
+
 ## 🔗 相關連結
 - [洋蔥方案原始倉庫 (Onion_Rime_Files)](https://github.com/oniondelta/Onion_Rime_Files)
 - [Rime 官方文件](https://github.com/rime/home/wiki)
