@@ -5,3 +5,6 @@ patch:
     # __include: element_bopomo:/preedit_p_1_2_4
     # __include: element_bopomo:/preedit_s_1_2_4
     # __include: element_bopomo:/preedit_i_1_2_4
+  # 個人詞庫與短語（見 README「個人擴充」）
+  translator/dictionary: personal.extended
+  lua_custom_phrase/user_dict: personal_phrase
